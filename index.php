@@ -16,10 +16,16 @@ $workshops = getWorkshops();
 <body>
     <main class="container py-4">
         <h1 class="h3"><?= APP_NAME ?> (Versi <?= APP_VERSION ?>)</h1>
+
         <div class="table-responsive">
             <table class="table table-bordered">
                 <thead>
-                    <tr><th>Kod</th><th>Nama Bengkel</th><th>Jam</th><th>Yuran</th></tr>
+                    <tr>
+                        <th>Kod</th>
+                        <th>Nama Bengkel</th>
+                        <th>Jam</th>
+                        <th>Yuran</th>
+                    </tr>
                 </thead>
                 <tbody>
                     <?php foreach ($workshops as $w): ?>
@@ -33,6 +39,12 @@ $workshops = getWorkshops();
                 </tbody>
             </table>
         </div>
+
+        <p class="fw-bold">
+            Jumlah Keseluruhan Yuran:
+            <?= formatRinggit(totalFee($workshops)) ?>
+        </p>
+
     </main>
 </body>
 </html>
